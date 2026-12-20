@@ -1,11 +1,75 @@
 <!DOCTYPE html>
-<html>
+<html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <title>سایت من</title>
+  <title>ورود به سایت</title>
+  <style>
+    body {
+      font-family: Tahoma, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: white;
+      text-align: center;
+      padding-top: 120px;
+      margin: 0;
+    }
+    .login-box {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 400px;
+      margin: auto;
+    }
+    input {
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      font-size: 18px;
+      width: 80%;
+      margin-top: 10px;
+      text-align: center;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px 30px;
+      font-size: 18px;
+      border-radius: 10px;
+      border: none;
+      background: #00c6ff;
+      color: white;
+      cursor: pointer;
+    }
+    #content {
+      display: none;
+    }
+  </style>
 </head>
 <body>
-  <h1>سلام! این سایت منه</h1>
-  <p>من ۱۱ سالمه و این اولین سایت منه!</p>
+
+  <div class="login-box" id="login">
+    <h2>رمز ورود را وارد کنید</h2>
+    <input type="password" id="pass" placeholder="رمز...">
+    <br>
+    <button onclick="check()">ورود</button>
+    <p id="msg" style="color: #ff6b6b;"></p>
+  </div>
+
+  <div class="login-box" id="content">
+    <h1>سلام! این سایت منه</h1>
+    <p>من ۱۱ سالمه و این اولین سایت منه!</p>
+    <p>اینجا قراره کلی چیز یاد بگیرم و بسازم 🚀</p>
+  </div>
+
+  <script>
+    function check() {
+      var p = document.getElementById("pass").value;
+      if (p === "Parham") {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("content").style.display = "block";
+      } else {
+        document.getElementById("msg").innerText = "رمز اشتباه است! دوباره امتحان کن";
+      }
+    }
+  </script>
+
 </body>
 </html>
