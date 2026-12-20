@@ -2,60 +2,114 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <title>ورود به سایت</title>
+  <title>سایت خانه و خانواده</title>
   <style>
+    * {
+      box-sizing: border-box;
+      transition: all 0.3s ease;
+    }
     body {
-      font-family: Tahoma, sans-serif;
-      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      font-family: 'Tahoma', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
       color: white;
       text-align: center;
-      padding-top: 120px;
+      min-height: 100vh;
       margin: 0;
+      padding: 60px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
     }
-    .login-box {
-      background: rgba(255, 255, 255, 0.15);
-      border-radius: 20px;
-      padding: 40px;
-      max-width: 400px;
-      margin: auto;
+    .glass {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 25px;
+      padding: 45px 35px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      animation: fadeIn 0.8s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    h1 {
+      font-size: 36px;
+      margin-bottom: 15px;
+      text-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+    }
+    h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+    p {
+      font-size: 20px;
+      line-height: 1.8;
+      opacity: 0.95;
     }
     input {
-      padding: 12px;
-      border-radius: 10px;
-      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
       font-size: 18px;
-      width: 80%;
+      width: 85%;
       margin-top: 10px;
       text-align: center;
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      outline: none;
+    }
+    input::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+    input:focus {
+      border-color: #00c6ff;
+      box-shadow: 0 0 15px rgba(0, 198, 255, 0.5);
     }
     button {
-      margin-top: 20px;
-      padding: 12px 30px;
+      margin-top: 25px;
+      padding: 14px 40px;
       font-size: 18px;
-      border-radius: 10px;
+      border-radius: 12px;
       border: none;
-      background: #00c6ff;
+      background: linear-gradient(90deg, #00c6ff, #0072ff);
       color: white;
       cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 8px 20px rgba(0, 198, 255, 0.4);
+    }
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(0, 198, 255, 0.6);
     }
     #content {
       display: none;
+    }
+    .msg {
+      color: #ff6b6b;
+      font-size: 16px;
+      margin-top: 15px;
+      min-height: 20px;
     }
   </style>
 </head>
 <body>
 
-  <div class="login-box" id="login">
-    <h2>رمز ورود را وارد کنید</h2>
-    <input type="password" id="pass" placeholder="رمز...">
+  <div class="glass" id="login">
+    <h2>🔐 ورود به سایت</h2>
+    <input type="password" id="pass" placeholder="رمز را وارد کن...">
     <br>
     <button onclick="check()">ورود</button>
-    <p id="msg" style="color: #ff6b6b;"></p>
+    <p class="msg" id="msg"></p>
   </div>
 
-  <div class="login-box" id="content">
-    <h1>سلام! این سایت منه</h1>
-    <p>من ۱۱ سالمه و این اولین سایت منه!</p>
+  <div class="glass" id="content">
+    <h1>✨ سلام! این سایت منه ✨</h1>
+    <p>من ۱۱ سالمه و این اولین سایت منه! 🎉</p>
     <p>اینجا قراره کلی چیز یاد بگیرم و بسازم 🚀</p>
   </div>
 
@@ -66,7 +120,7 @@
         document.getElementById("login").style.display = "none";
         document.getElementById("content").style.display = "block";
       } else {
-        document.getElementById("msg").innerText = "رمز اشتباه است! دوباره امتحان کن";
+        document.getElementById("msg").innerText = "❌ رمز اشتباه است! دوباره امتحان کن";
       }
     }
   </script>
